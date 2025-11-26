@@ -1,0 +1,45 @@
+<form #contactF="ngForm" (ngSubmit)="onSubmit(contactF)">
+    <div>
+        <label for="">Nombre:</label>
+        <input 
+        type="text" 
+        id="Nombre"
+        ngModel
+        required
+        name="Nombre" 
+        #Nombre="ngModel" 
+        placeholder="Nombre">
+
+        <div *ngIf="Nombre.invalid && Nombre.touched">
+            <small class="error">El Nombre es requerido</small>
+        </div>
+    </div>
+    <div>
+        <label for="">Email:</label>
+        <input type="email" 
+        id="mail" 
+        name="mail" 
+        ngModel 
+        required
+        email 
+        #mail="ngModel" 
+        placeholder="Email">
+        <div *ngIf="mail.invalid && mail.touched">
+            <small *ngIf="mail.errors?.['required']" class="error">El Correo es requerido</small>
+            <small *ngIf="mail.errors?.['email']" class="error">El Correo no es valido</small>
+        </div>
+    </div>
+    <div>
+        <label for="">Mensaje:</label>
+        <textarea 
+        name="Mensaje" 
+        id="Mensaje"
+        ngModel
+        required
+        #Mensaje="ngModel"></textarea>
+        <div *ngIf="Mensaje.invalid && Mensaje.touched">
+            <small class="error">El Mensaje es requerido</small>
+        </div>
+    </div>
+    <button [disabled]="contactF.invalid" type="submit">Enviar</button>
+</form>
